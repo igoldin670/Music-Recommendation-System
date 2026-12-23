@@ -10,11 +10,11 @@ A core focus of this project is the **full data science lifecycle**, starting fr
 ## The "Messy" Dataset
 **File:** `music_interactions_messy.csv`
 
-The file has 10,000 simulated interactions. In this version, the audit found mixed-case event labels such as `PLAY` and `play`, and no bad timestamps, non-numeric play counts, or placeholder IDs. The cleaning code still handles all of these:
+The file has 10,000 simulated interactions. In this version, the audit found mixed-case event labels such as `PLAY` and `play`, and no bad timestamps, non-numeric play counts, or placeholder IDs. The cleaning code covers these cases:
 - **Inconsistent Categorical Labels:** Normalizing event types (e.g., 'PLAY' vs 'play').
 - **Data Type Issues:** Handling non-numeric strings in `play_count` and `listen_seconds`.
 - **Invalid Timestamps:** Cleaning unparseable date formats.
-- **ID Corruption:** Removing "guest" or null `user_id` and `song_id` entries.
+- **Missing IDs:** Removing blank or null `user_id` and `song_id` entries. The audit also counts `guest` and `UNKNOWN` IDs, but the cleaning step doesn't remove them.
 
 ---
 
@@ -27,7 +27,7 @@ Standardized the dataset by normalizing identifiers, mapping inconsistent labels
 Converted raw events into a numeric **interaction strength** score:
 - **Positive Weight:** High weight for `Like` and `Add to Playlist`.
 - **Base Weight:** Derived from `play_count`.
-- **Negative Feedback:** `Skip` events result in a zeroed-out strength to ensure the model avoids those items.
+- **Negative Feedback:** `Skip` events get a strength of zero and are left out of training. The model isn't told to avoid skipped songs, and 11 of its recommendations are songs that user had skipped.
 
 ### 3. Sparse Matrix & Filtering
 To handle high sparsity:
@@ -63,7 +63,7 @@ The system was evaluated using ranking-based metrics at $K=10$, comparing the pe
 ```text
 ├── music_interactions_messy.csv   # Raw, messy input data
 ├── music_recommender.ipynb        # Main analysis and modeling notebook
-├── final_recommendations.csv      # Exported Top-10 list for all users
+├── final_recommendations.csv      # Exported Top-10 list for the 943 users left after filtering
 └── README.md                      # Project documentation
 ```
 
