@@ -1,16 +1,16 @@
 # Music Recommendation System (Top-10) with Implicit Feedback
 
 ## Overview
-This project builds an end-to-end **music recommender system** designed to generate **top-10 personalized song recommendations**. Unlike traditional systems that rely on explicit ratings (e.g., 1-5 stars), this project leverages **implicit feedback**,signals like plays, likes, and skips, to infer user preferences.
+This project builds an end-to-end **music recommender system** designed to generate **top-10 personalized song recommendations**. Unlike traditional systems that rely on explicit ratings (e.g., 1-5 stars), this project leverages **implicit feedback**, signals like plays, likes, and skips, to infer user preferences.
 
-A core focus of this project is the **full data science lifecycle**, starting from an intentionally messy dataset to demonstrate robust data engineering and auditing before modeling.
+A core focus of this project is the **full data science lifecycle**, starting from a messy dataset I generated to simulate real interaction logs. The scores below describe that simulated data.
 
 ---
 
 ## The "Messy" Dataset
 **File:** `music_interactions_messy.csv`
 
-The project begins with a **Data Quality Audit**, which identifies and fixes real-world logging issues:
+The file has 10,000 simulated interactions. In this version, the audit found mixed-case event labels such as `PLAY` and `play`, and no bad timestamps, non-numeric play counts, or placeholder IDs. The cleaning code still handles all of these:
 - **Inconsistent Categorical Labels:** Normalizing event types (e.g., 'PLAY' vs 'play').
 - **Data Type Issues:** Handling non-numeric strings in `play_count` and `listen_seconds`.
 - **Invalid Timestamps:** Cleaning unparseable date formats.
@@ -51,9 +51,9 @@ The system was evaluated using ranking-based metrics at $K=10$, comparing the pe
 
 | Metric | Popularity Baseline | **Personalized ALS** |
 | :--- | :--- | :--- |
-| **Recall@10** | ~0.177 | **~0.206** |
-| **Precision@10** | ~0.017 | **~0.020** |
-| **NDCG@10** | N/A | **~0.128** |
+| **Recall@10** | 0.177 | **0.207** |
+| **Precision@10** | 0.018 | **0.021** |
+| **NDCG@10** | N/A | **0.129** |
 
 *The improvement over the baseline confirms that the model successfully learned individualized user tastes.*
 
@@ -69,14 +69,16 @@ The system was evaluated using ranking-based metrics at $K=10$, comparing the pe
 
 ---
 
-Tools & Requirements
+## Tools & Requirements
 - Core: Python, Pandas, NumPy
 - ML/Math: SciPy (Sparse Matrices), implicit (ALS)
 - Viz: Matplotlib, Seaborn
 
 To run the project, ensure you have the implicit library installed:
 
+```bash
 pip install implicit
+```
 
-Conclusion
+## Conclusion
 This project demonstrates a complete recommendation pipeline, from raw, noisy data to a deployable recommendation list, highlighting the importance of data quality and the effectiveness of matrix factorization for implicit feedback.
